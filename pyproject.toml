@@ -1,0 +1,37 @@
+[project]
+name = "mini-gpt-training"
+version = "0.1.0"
+description = "Self-contained GPT-2 small style pretraining stack."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "tiktoken>=0.7",
+    "torch>=2.3,<2.5",
+]
+
+[project.optional-dependencies]
+hf = [
+    "datasets>=2.20",
+]
+
+[project.scripts]
+mini-gpt-prepare-hf-dataset = "mini_gpt_training.hf_cli:prepare_hf_dataset_main"
+mini-gpt-prepare-dataset = "mini_gpt_training.cli:prepare_dataset_main"
+mini-gpt-train = "mini_gpt_training.cli:train_main"
+mini-gpt-benchmark = "mini_gpt_training.cli:benchmark_main"
+mini-gpt-sample = "mini_gpt_training.cli:sample_main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "datasets>=2.20",
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
